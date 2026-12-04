@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [0.6.2] - 2026-12-04
+
+### Documentation
+
+- Update the contribution guide to document `chagent` for changelog maintenance and simplify the guidance on unsolicited pull requests.
+
+### Maintenance
+
+- Refresh development and release tooling, including Astro 7.4.14 for development, Vitest, `@kitschpatrol/shared-config`, `@kitschpatrol/chagent`, and pnpm 12.26.0.
+- Add `modern-web-guidance` as a development dependency and enable pnpm to link its agent skills.
+- Remove local CSpell, ESLint, and Knip exclusions now covered by the shared configuration, and trim the project spelling dictionary.
+- Remove the obsolete pnpm package extension for `@astrojs/astro2tsx`, build approval for `unrs-resolver`, and release-age exemption for `@kitschpatrol/chagent`.
+- Update GitHub Actions for Node.js setup, GitHub releases, repository metadata synchronization, and dependency-update automation.
+
 ## [0.6.1] - 2026-11-07
 
 ### Maintenance
@@ -195,3 +211,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.5.4]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.5.3...v0.5.4
 [0.6.0]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.5.4...v0.6.0
 [0.6.1]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.6.0...v0.6.1
+[0.6.2]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.6.1...v0.6.2
