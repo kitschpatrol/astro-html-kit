@@ -1,5 +1,5 @@
 import type { APIContext, MiddlewareHandler } from 'astro'
-import { parseHTML } from 'linkedom'
+import { HTMLTitleElement, NodeFilter, parseHTML } from 'linkedom'
 
 /**
  * Handler that runs against the parsed DOM. Handlers may mutate the input
@@ -49,6 +49,52 @@ export type DomSequenceOptions = {
 }
 
 /**
+ * Escape `&` and `<` the way Astro does when it renders dynamic values.
+ */
+function escapeHtml(value: string): string {
+	return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+}
+
+/**
+ * Escape an element's attribute values, and its text if it is the page title.
+ */
+function escapeElement(element: Element): void {
+	for (const attribute of element.attributes) {
+		attribute.value = escapeHtml(attribute.value)
+	}
+
+	// SVG titles are a different class, which linkedom already escapes.
+	if (element instanceof HTMLTitleElement) {
+		element.textContent = escapeHtml(element.textContent)
+	}
+}
+
+/**
+ * Restore the escaping that linkedom drops between parsing and serialization.
+ *
+ * Linkedom decodes character references while parsing, but `toString()` writes
+ * attribute values with only `"` escaped and page titles with nothing escaped.
+ * Untrusted values that Astro rendered safely could then inject HTML: by
+ * closing a surrounding `<noscript>`, `<iframe>`, or `<title>` early, or by
+ * turning escaped markup in `srcdoc` live.
+ *
+ * Mutates the document so that `toString()` emits the escaped values. Call it
+ * once, immediately before serialization.
+ */
+function escapeForSerialization(document: Document): void {
+	// A document parsed from an HTML fragment can have several root elements, and
+	// a walker created on the document itself only visits the first.
+	for (const root of document.children) {
+		escapeElement(root)
+
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT)
+		while (walker.nextNode()) {
+			escapeElement(walker.currentNode as Element)
+		}
+	}
+}
+
+/**
  * Like Astro's `sequence()` middleware, but passes DOM objects through instead
  * of Response objects, followed by string-level transforms on the serialized
  * HTML.
@@ -75,6 +121,8 @@ export function domSequence(options: DomSequenceOptions): MiddlewareHandler {
 		for (const domHandler of domHandlers) {
 			document = await domHandler(context, document)
 		}
+
+		escapeForSerialization(document)
 
 		// Linkedom's Document overrides toString() to serialize back to HTML.
 		// eslint-disable-next-line ts/no-base-to-string

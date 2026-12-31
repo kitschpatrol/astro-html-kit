@@ -169,7 +169,7 @@ export const onRequest = htmlKit({
 
 1. Built-in DOM handlers, in this fixed order: `annotateExternalLinks`, `addLinkPrefix`, `stripLinkSuffix`, `fixNumericIds`, `deduplicateIds`, `unwrapEmptyLinks`
 2. Custom DOM handlers
-3. Serialization via linkedom `toString()`
+3. Escaping of attribute values and the page title, then serialization via linkedom `toString()`
 4. Built-in string handlers (`trimTrailingWhitespace`)
 5. Custom string handlers
 
@@ -179,7 +179,9 @@ export const onRequest = htmlKit({
 
 The HTML is parsed into a DOM via [linkedom](https://github.com/WebReflection/linkedom), a lightweight server-side DOM implementation. All DOM handlers share the same parsed document (one parse/serialize cycle, regardless of how many handlers run). After DOM transforms complete, the document is serialized back to HTML and passed through any string handlers.
 
-Serialization normalizes the markup even when no transforms are enabled: named character references are decoded (`&copy;` becomes `©`, `&nbsp;` becomes `&#160;`), `&amp;` in attribute values becomes a bare `&`, and camel-cased SVG element names like `linearGradient` are lowercased. Browsers parse all of this correctly in HTML documents.
+Serialization normalizes the markup even when no transforms are enabled: named character references are decoded (`&copy;` becomes `©`, `&nbsp;` becomes `&#160;`), and camel-cased SVG element names like `linearGradient` are lowercased. Browsers parse all of this correctly in HTML documents.
+
+Linkedom doesn't restore all of the escaping it decodes, so `&` and `<` in attribute values and in the page `<title>` are escaped again before serialization, including values set by custom DOM handlers. Untrusted values that Astro escaped stay escaped. Custom string handlers run after this step and are responsible for escaping anything they insert.
 
 This architecture means transforms apply to all Astro-rendered HTML regardless of source: `.astro` pages, Markdown, MDX, and framework components.
 
