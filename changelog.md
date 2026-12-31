@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.7.0] - 2026-12-31
+
+### Security
+
+- **Breaking:** Raise the Astro peer dependency from `^7.4.7` to `^7.5.5` to exclude versions affected by published cross-site scripting (XSS) advisories.
+- Prevent HTML injection through page titles, iframe `srcdoc`, and attributes inside `<noscript>` or `<iframe>` by re-escaping `&` and `<` in attribute values and page titles after all DOM handlers run.
+
+### Documentation
+
+- Update the README prerequisites to require Astro `^7.5.5`.
+- Document when the middleware escapes attribute values and page titles, and clarify that custom string handlers must escape any values they insert.
+
+### Maintenance
+
+- Add regression tests for HTML escaping in documents, fragments, templates, and custom DOM handler output, including checks that parsed attribute values are preserved and SVG titles are not double-escaped.
+- Refresh development and release tooling, including Astro 7.5.5 for development, `@kitschpatrol/chagent`, `@kitschpatrol/shared-config`, `modern-web-guidance`, and pnpm 12.31.0.
+- Use pnpm peer dependency overrides to allow `@astrojs/markdown-satteri` `^0.4.10 || ^0.5.0` with `@astrojs/mdx` 8 and ESLint 10 with `eslint-plugin-jsx-a11y` 6.
+- Remove the local Knip exclusions for `modern-web-guidance` and the `playground` workspace.
+- Update `github-action-release-changelog` to 3.0.1 and use `git merge-base --is-ancestor` to verify that release tags are on the default branch.
+
 ## [0.6.2] - 2026-12-04
 
 ### Documentation
@@ -212,3 +232,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.6.0]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.5.4...v0.6.0
 [0.6.1]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.6.0...v0.6.1
 [0.6.2]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.6.1...v0.6.2
+[0.7.0]: https://github.com/kitschpatrol/astro-html-kit/compare/v0.6.2...v0.7.0
