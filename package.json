@@ -49,20 +49,20 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@kitschpatrol/chagent": "^0.9.0",
-		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/chagent": "^0.11.0",
+		"@kitschpatrol/shared-config": "^8.16.0",
 		"@types/node": "~24.13.6",
-		"astro": "^7.4.14",
+		"astro": "^7.5.5",
 		"bumpp": "^12.3.0",
-		"modern-web-guidance": "^1.0.3",
+		"modern-web-guidance": "^1.0.5",
 		"shx": "^0.4.0",
 		"typescript": "~6.0.3",
 		"vitest": "^5.1.2"
 	},
 	"peerDependencies": {
-		"astro": "^7.4.7"
+		"astro": "^7.5.5"
 	},
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.31.0",
 	"engines": {
 		"node": "^24.16.0 || >=26.3.0"
 	}
